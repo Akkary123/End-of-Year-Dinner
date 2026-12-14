@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's get together</title>
+<meta name="claude:search" content="A digital invitation to a casual end-of-year family dinner. An ivory card with a thin burgundy frame, a large serif headline, two champagne glasses that clink when tapped, and the date, time and location. Also known as an e-invite or online invitation card.">
+<meta name="description" content="You're invited — let's get together.">
+<meta name="theme-color" content="#FFF4E8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ivory:#FFF4E8;
+  --paper:#F5E6D6;
+  --wine:#6E1423;
+  --wine-soft:rgba(110,20,35,.55);
+  --gray:#5B504A;
+  --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100svh;display:grid;place-items:center;
+  padding:clamp(0px,3vw,48px);
+  background:radial-gradient(ellipse at 50% 30%,var(--ivory) 0%,var(--paper) 100%);
+  color:var(--gray);font:300 16px/1.6 var(--sans);
+  overflow-x:clip;-webkit-font-smoothing:antialiased;
+  animation:fade 1.2s ease both;
+}
+main{width:100%;max-width:560px}
+
+/* ---------- The card ---------- */
+.card{
+  position:relative;background:var(--ivory);text-align:center;
+  padding:clamp(64px,14vw,92px) clamp(32px,9vw,64px) clamp(48px,10vw,68px);
+  box-shadow:0 1px 2px rgba(80,30,20,.06),0 30px 60px -30px rgba(80,30,20,.25);
+}
+.card{border-radius:20px}
+.card::before{content:"";position:absolute;inset:12px;border:1px solid var(--wine);border-radius:12px;opacity:.6;pointer-events:none}
+
+/* ---------- Type ---------- */
+.kicker{
+  margin:0;font:500 12px/1 var(--sans);letter-spacing:.3em;
+  color:var(--wine);padding-left:.3em;
+}
+h1{
+  margin:.5em 0 0;font:400 clamp(44px,12vw,70px)/.95 var(--serif);
+  color:var(--wine);letter-spacing:.01em;
+}
+h1 span{display:block;font-size:.6em;letter-spacing:.12em;margin-bottom:.12em}
+.occasion{margin:14px 0 0;font:italic 400 22px/1.3 var(--serif);color:var(--gray)}
+.rule{width:48px;height:1px;background:var(--wine);opacity:.4;margin:26px auto}
+
+/* ---------- Champagne illustration (tap to cheers) ---------- */
+.cheers{display:block;margin:18px auto 0;padding:6px;border:0;background:none;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.cheers:focus-visible{outline:1px solid var(--wine);outline-offset:2px}
+.glasses{display:block;width:min(170px,46vw);height:auto;color:var(--wine);overflow:visible}
+.gl,.gr{transform-box:view-box;transform-origin:100px 150px}
+.spark{transform-box:fill-box;transform-origin:center;opacity:0}
+.go .gl{animation:clinkL .9s cubic-bezier(.3,.7,.3,1)}
+.go .gr{animation:clinkR .9s cubic-bezier(.3,.7,.3,1)}
+.go .spark{animation:spark .9s ease-out}
+.hint{margin:4px 0 0;font-size:11px;letter-spacing:.12em;color:var(--gray);opacity:.6}
+
+/* ---------- Details ---------- */
+.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 0;padding:0}
+.details div{padding:6px 8px}
+.details div+div{border-left:1px solid var(--wine-soft)}
+dt{font:500 11px/1 var(--sans);letter-spacing:.32em;color:var(--wine);padding-left:.32em}
+dd{margin:12px 0 0;font:400 21px/1.25 var(--serif);color:#2F2724;letter-spacing:.04em}
+
+/* ---------- Footer ---------- */
+footer{text-align:center;padding:28px 16px 20px}
+footer a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;
+  font:400 11px/1 var(--sans);letter-spacing:.2em;color:var(--gray);text-decoration:none;opacity:.75;
+  transition:opacity .3s,color .3s;
+}
+footer a:hover,footer a:focus-visible{opacity:1;color:var(--wine)}
+footer b{font-weight:500}
+footer svg{width:15px;height:15px}
+a:focus-visible{outline:1px solid var(--wine);outline-offset:3px}
+
+/* ---------- Motion ---------- */
+@keyframes fade{from{opacity:0}}
+@keyframes clinkL{35%{transform:translateX(-16px) rotate(-10deg)}62%{transform:translateX(2px) rotate(3deg)}80%{transform:translateX(-1px) rotate(-1deg)}}
+@keyframes clinkR{35%{transform:translateX(16px) rotate(10deg)}62%{transform:translateX(-2px) rotate(-3deg)}80%{transform:translateX(1px) rotate(1deg)}}
+@keyframes spark{0%,55%{opacity:0;transform:scale(.4)}68%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.3)}}
+
+@media (max-width:420px){
+  body{padding:0;background:var(--ivory)}
+  .card{min-height:100svh;box-shadow:none;border-radius:0}
+  .details{grid-template-columns:1fr}
+  .details div{padding:14px 0}
+  .details div+div{border-left:0;border-top:1px solid var(--wine-soft);margin:0 22%}
+}
+@media (prefers-reduced-motion:reduce){body{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+  <article class="card">
+    <p class="kicker">JOIN US!</p>
+    <h1><span>LET’S GET</span>TOGETHER</h1>
+    <p class="occasion">for an end-of-year dinner</p>
+
+    <!-- Two champagne glasses: tap to cheers -->
+    <button class="cheers" type="button" aria-label="Cheers!">
+    <svg class="glasses" viewBox="0 0 200 160" aria-hidden="true">
+      <defs>
+        <g id="flute" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <path d="M-13.5 22C-13 44-9 61 0 66 9 61 13 44 13.5 22Z" fill="currentColor" fill-opacity=".1" stroke="none"/>
+          <path d="M-13.5 22h27" stroke-width=".8" opacity=".6"/>
+          <path d="M-15 0C-15 40-10 62 0 68 10 62 15 40 15 0Z"/>
+          <path d="M0 68v52"/>
+          <ellipse cx="0" cy="123" rx="15" ry="3"/>
+          <path d="M-9 8c0 14 1 28 4 38" stroke-width=".8" opacity=".45"/>
+          <g fill="currentColor" stroke="none" opacity=".55">
+            <circle cx="-3" cy="54" r="1"/><circle cx="2" cy="44" r="1.2"/><circle cx="-1" cy="34" r=".9"/><circle cx="4" cy="28" r=".8"/>
+          </g>
+        </g>
+      </defs>
+      <g class="gl"><g transform="rotate(16 52 150)"><use href="#flute" x="52" y="27"/></g></g>
+      <g class="gr"><g transform="rotate(-16 148 150)"><use href="#flute" x="148" y="27"/></g></g>
+      <g class="spark" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+        <path d="M100 4v9M95.5 8.5h9"/>
+        <path d="M84 12l4 4M116 12l-4 4" opacity=".7"/>
+        <path d="M82 1.5v5M79.5 4h5" opacity=".7"/>
+        <path d="M120 2v4M118 4h4" opacity=".6"/>
+        <path d="M91 0l2 5M109 0l-2 5" opacity=".5"/>
+      </g>
+    </svg>
+    </button>
+    <p class="hint">tap the glasses</p>
+
+    <div class="rule"></div>
+
+    <!-- EVENT DETAILS — add the month/year after "the 19th" once known -->
+    <dl class="details">
+      <div><dt>DATE</dt><dd>Saturday the 19th</dd></div>
+      <div><dt>TIME</dt><dd>8:00 PM</dd></div>
+      <div><dt>LOCATION</dt><dd>@ HOME</dd></div>
+    </dl>
+  </article>
+
+  <footer class="r" style="--d:1.4s">
+    <a href="https://www.instagram.com/webwizards.lb/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener" aria-label="Crafted by WebWizards on Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>
+      <span>Crafted by <b>WebWizards</b></span>
+    </a>
+  </footer>
+</main>
+<script>
+{
+  const b = document.querySelector('.cheers');
+  b.addEventListener('click', () => {
+    b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+  });
+  b.addEventListener('animationend', e => { if (e.target.classList.contains('gr')) b.classList.remove('go'); });
+}
+</script>
+</body>
+</html>
